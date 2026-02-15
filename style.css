@@ -1,0 +1,30 @@
+body, html { margin: 0; padding: 0; height: 100%; width: 100%; font-family: 'Segoe UI', sans-serif; display: flex; }
+#sidebar { width: 380px; height: 100vh; background: #1a252f; color: #ecf0f1; padding: 25px; overflow-y: auto; z-index: 1000; box-sizing: border-box; }
+#map { flex-grow: 1; height: 100vh; background: #e5e3df; }
+
+h1 { color: #3498db; margin: 0; font-size: 1.5rem; letter-spacing: 1px; }
+.intro { font-size: 0.85rem; color: #bdc3c7; margin-bottom: 15px; }
+
+.info-box { background: #2980b9; padding: 15px; border-radius: 6px; margin-bottom: 20px; font-size: 0.85rem; }
+.formula-box { 
+    background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; 
+    text-align: center; font-family: monospace; font-size: 1rem; margin: 10px 0; font-weight: bold;
+}
+
+#legend { background: #2c3e50; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; }
+.legend-item { display: flex; align-items: center; margin-bottom: 8px; }
+.box { width: 14px; height: 14px; margin-right: 10px; border-radius: 2px; }
+.high { background: #e74c3c; }
+.verge { background: #f1c40f; }
+.low { background: #2ecc71; }
+
+select { width: 100%; padding: 10px; background: #34495e; color: white; border: none; border-radius: 4px; cursor: pointer; }
+
+.risk-card { 
+    padding: 12px; border-radius: 6px; margin-bottom: 10px; background: #2c3e50; 
+    border-left: 5px solid #fff; transition: transform 0.2s;
+}
+.risk-card:hover { transform: scale(1.02); }
+.high-card { border-left-color: #e74c3c; }
+.verge-card { border-left-color: #f1c40f; }
+.low-card { border-left-color: #2ecc71; }

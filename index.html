@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel Risk Index | Early Warning System</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sidebar">
+        <h1>Sentinel Risk Index</h1>
+        <p class="intro">Identifying regional economic "tipping points" where high debt meets job loss.</p>
+        
+        <div class="info-box">
+            <h4>How it's Calculated</h4>
+            <p>We use the <strong>Double-Trigger</strong> formula to predict default risk:</p>
+            <div class="formula-box">
+                (Debt × 0.6) + (Unemployment × 0.4)
+            </div>
+            <p style="font-size: 0.75rem; margin-top: 8px;">
+                Debt accounts for 60% of the risk (the weight), while local unemployment accounts for 40% (the trigger).
+            </p>
+        </div>
+
+        <div id="legend">
+            <h3>Risk Levels</h3>
+            <div class="legend-item"><span class="box high"></span> <strong>Critical (> 3.2):</strong> Immediate default risk.</div>
+            <div class="legend-item"><span class="box verge"></span> <strong>Elevated (2.5 - 3.2):</strong> Economically vulnerable.</div>
+            <div class="legend-item"><span class="box low"></span> <strong>Stable (< 2.5):</strong> Strong financial buffer.</div>
+        </div>
+
+        <div class="filter-section">
+            <label for="risk-filter">Filter View:</label>
+            <select id="risk-filter" onchange="updateDashboard(this.value)">
+                <option value="all">Show All Regions</option>
+                <option value="high">Critical Risk Only</option>
+                <option value="verge">Elevated Risk Only</option>
+                <option value="low">Stable Only</option>
+            </select>
+        </div>
+
+        <hr>
+        <h3>Regional Risk Alerts</h3>
+        <div id="risk-list">Loading and calculating...</div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
